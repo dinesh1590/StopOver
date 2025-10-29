@@ -18,6 +18,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.button.MaterialButton;
+
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -32,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
     private Button selectAppsBtn, stopBtn;
     private TextView selectedAppsText, phoneUsageText;
     private SharedPreferences prefs;
+    private MaterialButton setTimeBtn; // ✅ New button
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
         stopBtn = findViewById(R.id.stopBtn);
         selectedAppsText = findViewById(R.id.selectedAppsText);
         phoneUsageText = findViewById(R.id.phoneUsageText);
+        setTimeBtn = findViewById(R.id.setTimeBtn); // ✅ Initialize new button
 
         prefs = getSharedPreferences("settings", MODE_PRIVATE);
 
@@ -52,6 +56,18 @@ public class MainActivity extends AppCompatActivity {
             long minutes = limit / 1000 / 60;
             limitInput.setText(String.valueOf(minutes));
         }
+
+        // ✅ Set Time Button logic
+        setTimeBtn.setOnClickListener(v -> {
+            String limitStr = limitInput.getText().toString();
+            if (!limitStr.isEmpty()) {
+                long minutes = Long.parseLong(limitStr);
+                prefs.edit().putLong("daily_limit", minutes * 60 * 1000).apply();
+                Toast.makeText(this, "Time limit set to " + minutes + " mins", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, "Please enter a valid time limit", Toast.LENGTH_SHORT).show();
+            }
+        });
 
         // ✅ Reset usage stats if it's a new day
         resetIfNewDay();
@@ -69,7 +85,6 @@ public class MainActivity extends AppCompatActivity {
             prefs.edit()
                     .putLong("daily_limit", minutes * 60 * 1000)
                     .putBoolean("limit_reached", false)
-                    .putLong("session_start", System.currentTimeMillis())
                     .apply();
 
             startActivity(new Intent(this, AppSelectionActivity.class));
@@ -114,7 +129,6 @@ public class MainActivity extends AppCompatActivity {
                     .putString("last_date", today)
                     .apply();
 
-            // Optionally stop and restart monitoring service to freshen counters
             stopService(new Intent(this, UsageMonitorService.class));
             startForegroundService(new Intent(this, UsageMonitorService.class));
         }
@@ -187,7 +201,7 @@ public class MainActivity extends AppCompatActivity {
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.HOUR_OF_DAY, 0);
         cal.set(Calendar.MINUTE, 0);
-        cal.set(Calendar.SECOND, 5); // Small offset to avoid 00:00 exact time issues
+        cal.set(Calendar.SECOND, 5);
         long triggerAt = cal.getTimeInMillis();
         if (System.currentTimeMillis() > triggerAt)
             triggerAt += AlarmManager.INTERVAL_DAY;

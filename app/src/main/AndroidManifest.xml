@@ -15,42 +15,50 @@
         android:allowBackup="true"
         android:label="StopOver"
         android:icon="@mipmap/ic_launcher"
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
-        android:exported="true">
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.StopOver"
+        android:hardwareAccelerated="true"
+        android:supportsRtl="true">
 
-        <!-- 🚫 Blocking screen -->
+        <!-- 🔑 Parent Password / Launcher Screen -->
         <activity
-            android:name=".BlockActivity"
-            android:excludeFromRecents="true"
-            android:taskAffinity=""
-            android:launchMode="singleInstance"
-            android:showOnLockScreen="true"
-            android:turnScreenOn="true"
+            android:name=".PasswordActivity"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-
-        <!-- 📱 App selection screen -->
-        <activity
-            android:name=".AppSelectionActivity"
-            android:exported="true" />
-
-        <!-- 🏠 Main activity -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
+            android:theme="@style/Theme.StopOver">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- 🕓 Usage monitor foreground service -->
+        <!-- 🏠 Main App Screen -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.StopOver" />
+
+        <!-- 📱 App Selection Screen -->
+        <activity
+            android:name=".AppSelectionActivity"
+            android:exported="true"
+            android:theme="@style/Theme.StopOver" />
+
+        <!-- 🚫 Red Fullscreen Block Overlay -->
+        <activity
+            android:name=".BlockActivity"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:showOnLockScreen="true"
+            android:turnScreenOn="true"
+            android:exported="true"
+            android:theme="@style/Theme.StopOver" />
+
+        <!-- 🕓 Usage Monitoring Service -->
         <service
             android:name=".UsageMonitorService"
             android:exported="false" />
 
-        <!-- ♿ Accessibility blocker service -->
+        <!-- ♿ Accessibility Blocker Service -->
         <service
             android:name=".AppBlockerService"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
@@ -63,17 +71,17 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
-        <!-- 🔁 Restart monitoring service if killed -->
+        <!-- 🔁 Restart if killed -->
         <receiver
             android:name=".ServiceRestarter"
             android:exported="true" />
 
-        <!-- 🔄 Reset usage daily at midnight -->
+        <!-- 🔄 Reset stats at midnight -->
         <receiver
             android:name=".ResetReceiver"
             android:exported="true" />
 
-        <!-- ⚙️ Restart on device reboot -->
+        <!-- ⚙️ Start on device reboot -->
         <receiver
             android:name=".BootReceiver"
             android:enabled="true"

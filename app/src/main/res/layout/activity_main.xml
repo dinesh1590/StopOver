@@ -1,44 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:padding="24dp"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground"
+    android:padding="24dp">
 
-    <EditText
-        android:id="@+id/limitInput"
-        android:hint="Enter time limit (minutes)"
-        android:inputType="number"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-    <Button
-        android:id="@+id/selectAppsBtn"
-        android:text="Select Apps to Block"
-        android:layout_marginTop="16dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        <TextView
+            android:text="StopOver Dashboard"
+            android:textSize="26sp"
+            android:textColor="@color/colorTextPrimary"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp" />
 
-    <TextView
-        android:id="@+id/phoneUsageText"
-        android:text="Today's Phone Usage: 0 min"
-        android:layout_marginTop="16dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        <!-- 🕒 Time Limit Input -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter time limit (minutes)">
+            
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/limitInput"
+                android:inputType="number"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-    <TextView
-        android:id="@+id/selectedAppsText"
-        android:text="No apps selected"
-        android:layout_marginTop="16dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        <!-- ✅ NEW: Set Time Limit Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/setTimeBtn"
+            style="@style/Widget.MaterialComponents.Button"
+            android:text="Set Time Limit"
+            android:textAllCaps="false"
+            android:layout_marginTop="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cornerRadius="16dp"
+            app:backgroundTint="@color/purple_500"
+            android:textColor="@android:color/white" />
 
-    <Button
-        android:id="@+id/stopBtn"
-        android:text="Stop StopOver"
-        android:layout_marginTop="32dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        <!-- ✅ Select Apps to Block Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/selectAppsBtn"
+            style="@style/Widget.MaterialComponents.Button"
+            android:text="Select Apps to Block"
+            android:textAllCaps="false"
+            android:layout_marginTop="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cornerRadius="16dp"
+            app:backgroundTint="@color/purple_500"
+            android:textColor="@android:color/white" />
 
-</LinearLayout>
+        <TextView
+            android:id="@+id/selectedAppsText"
+            android:text="No apps selected"
+            android:textColor="@color/colorTextPrimary"
+            android:layout_marginTop="20dp"
+            android:textSize="16sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#DDDDDD"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:id="@+id/phoneUsageText"
+            android:text="Today's Usage: -- min"
+            android:textColor="@color/colorTextPrimary"
+            android:textSize="18sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/stopBtn"
+            style="@style/Widget.MaterialComponents.Button"
+            android:text="Stop StopOver"
+            android:textAllCaps="false"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cornerRadius="16dp"
+            app:backgroundTint="@color/teal_200"
+            android:textColor="@android:color/white" />
+
+    </LinearLayout>
+</ScrollView>
